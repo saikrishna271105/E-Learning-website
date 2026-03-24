@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<courses xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="courses.xsd">
+    <course>
+        <title>Complete AI Automation And Agentic AI Bootcamp</title>
+        <instructor>KRISHNAI Technologies</instructor>
+        <price>479</price>
+        <rating>4.5</rating>
+    </course>
+    <course>
+        <title>The AI Engineer Course 2026</title>
+        <instructor>365 Careers</instructor>
+        <price>479</price>
+        <rating>4.6</rating>
+    </course>
+    <course>
+        <title>Intro to AI Agents and Agentic AI</title>
+        <instructor>365 Careers</instructor>
+        <price>479</price>
+        <rating>4.5</rating>
+    </course>
+    <course>
+        <title>AI for Cyber Security</title>
+        <instructor>Selfcode Academy</instructor>
+        <price>479</price>
+        <rating>4.6</rating>
+    </course>
+</courses>
