@@ -6,6 +6,7 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+
     <nav>
         <div class="logo"><h2>LearnTech</h2></div>
         <ul>
@@ -17,32 +18,79 @@
     </nav>
 
     <div class="container">
-        <div class="content-box">
-            <h2 style="color: #ff7200; margin-bottom: 15px;">HTML & CSS Masterclass</h2>
-            <p style="color: #ccc;"><strong>Instructor:</strong> Jane Doe (Senior Developer)</p>
-            <p style="color: #ccc;"><strong>Duration:</strong> 6 Weeks (Self-paced)</p>
-            
-            <div class="enroll-section">
-                <div>
-                    <h3 style="color: #fff; font-size: 24px;">$49.99</h3>
-                    <p style="color: #aaa; font-size: 14px;">Includes lifetime access and certificate.</p>
-                </div>
-                <button class="btn" onclick="alert('Redirecting to secure checkout...')">Enroll Now</button>
-            </div>
-        </div>
-
-        <div class="content-box">
-            <h3 style="color: #ff7200; margin-bottom: 15px;">Course Description</h3>
-            <p style="color: #ddd;">Take your skills from beginner to advanced. Learn the foundations of the web, modern styling, and best practices for creating responsive projects.</p>
-            
-            <h3 style="color: #ff7200; margin-top: 25px; margin-bottom: 15px;">Curriculum</h3>
-            <ul style="margin-left: 20px; color: #ddd; line-height: 1.8;">
-                <li><strong>Week 1:</strong> Introduction to Web Development</li>
-                <li><strong>Week 2:</strong> CSS Fundamentals</li>
-                <li><strong>Week 3:</strong> The Box Model and Positioning</li>
-                <li><strong>Week 4:</strong> Advanced Layouts (Grid & Flexbox)</li>
-            </ul>
+        <div class="content-box" id="courseData">
+            <h2 style="color: #ff7200;">Loading...</h2>
         </div>
     </div>
+
+    <script>
+        // Get course id from URL parameters
+        const params = new URLSearchParams(window.location.search);
+        const courseId = params.get("id");
+
+        const courseDataContainer = document.getElementById("courseData");
+
+        // Failsafe: Check if there is actually an ID in the URL
+        if (!courseId) {
+            courseDataContainer.innerHTML = "<h2 style='color:#ff7200;'>No course selected. Please go back to the Courses page and select one.</h2>";
+        } else {
+            fetch("courses.xml")
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error("Failed to load XML");
+                    }
+                    return response.text();
+                })
+                .then(data => {
+                    const parser = new DOMParser();
+                    const xml = parser.parseFromString(data, "application/xml");
+
+                    const courses = xml.getElementsByTagName("course");
+                    let found = false;
+
+                    for (let i = 0; i < courses.length; i++) {
+                        if (courses[i].getAttribute("id") === courseId) {
+
+                            const title = courses[i].getElementsByTagName("title")[0].textContent;
+                            const instructor = courses[i].getElementsByTagName("instructor")[0].textContent;
+                            const price = courses[i].getElementsByTagName("price")[0].textContent;
+                            const duration = courses[i].getElementsByTagName("duration")[0].textContent;
+                            const description = courses[i].getElementsByTagName("description")[0].textContent;
+
+                            courseDataContainer.innerHTML = `
+                                <h2 style="color:#ff7200; margin-bottom:15px;">${title}</h2>
+                                <p style="color:#ccc;"><strong>Instructor:</strong> ${instructor}</p>
+                                <p style="color:#ccc;"><strong>Duration:</strong> ${duration}</p>
+
+                                <div class="enroll-section">
+                                    <div>
+                                        <h3 style="color:#fff;">$${price}</h3>
+                                        <p style="color:#aaa;">Includes lifetime access and certificate.</p>
+                                    </div>
+                                    <button class="btn" onclick="alert('Redirecting to secure checkout...')">
+                                        Enroll Now
+                                    </button>
+                                </div>
+
+                                <h3 style="color:#ff7200; margin-top:25px;">Course Description</h3>
+                                <p style="color:#ddd;">${description}</p>
+                            `;
+
+                            found = true;
+                            break;
+                        }
+                    }
+
+                    if (!found) {
+                        courseDataContainer.innerHTML = "<h2 style='color:#ff7200;'>Course not found in database.</h2>";
+                    }
+                })
+                .catch(error => {
+                    console.error("Error:", error);
+                    courseDataContainer.innerHTML = "<h2 style='color:#ff7200;'>Error loading course data. (Note: Fetching XML locally might require a live server).</h2>";
+                });
+        }
+    </script>
+
 </body>
 </html>

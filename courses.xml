@@ -1,27 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <courses xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="courses.xsd">
-    <course>
-        <title>Complete AI Automation And Agentic AI Bootcamp</title>
-        <instructor>KRISHNAI Technologies</instructor>
-        <price>479</price>
-        <rating>4.5</rating>
+
+    <course id="html">
+        <title>HTML &amp; CSS Masterclass</title>
+        <instructor>Jane Doe</instructor>
+        <price>49.99</price>
+        <duration>6 Weeks</duration>
+        <description>Learn HTML, CSS, responsive design, Flexbox, and Grid to build stunning websites.</description>
     </course>
-    <course>
-        <title>The AI Engineer Course 2026</title>
-        <instructor>365 Careers</instructor>
-        <price>479</price>
-        <rating>4.6</rating>
+
+    <course id="js">
+        <title>Advanced JavaScript</title>
+        <instructor>John Smith</instructor>
+        <price>59.99</price>
+        <duration>8 Weeks</duration>
+        <description>Master closures, async JS, APIs, and advanced concepts to build dynamic web apps.</description>
     </course>
-    <course>
-        <title>Intro to AI Agents and Agentic AI</title>
-        <instructor>365 Careers</instructor>
-        <price>479</price>
-        <rating>4.5</rating>
+
+    <course id="ai">
+        <title>Intro to AI Automation</title>
+        <instructor>Dr. Alan Turing</instructor>
+        <price>79.99</price>
+        <duration>10 Weeks</duration>
+        <description>Learn AI basics, automation, and real-world applications to future-proof your career.</description>
     </course>
-    <course>
-        <title>AI for Cyber Security</title>
-        <instructor>Selfcode Academy</instructor>
-        <price>479</price>
-        <rating>4.6</rating>
+
+    <course id="cg">
+        <title>Computer Graphics</title>
+        <instructor>Sarah Connor</instructor>
+        <price>65.00</price>
+        <duration>7 Weeks</duration>
+        <description>Understand rendering, transformations, and graphics systems for modern tech.</description>
     </course>
+
 </courses>
